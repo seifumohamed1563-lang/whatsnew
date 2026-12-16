@@ -1,0 +1,38 @@
+name: Update What'sNew Feed
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-feed:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Collect global RSS feeds
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/update_feed.py
+
+      - name: Commit and push updated feed.json
+        run: |
+          if [ -n "$(git status --porcelain feed.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add feed.json
+            git commit -m "chore: update global news feed [skip ci]"
+            git push
+          else
+            echo "No changes to feed.json; skipping commit."
+          fi
