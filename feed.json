@@ -1,0 +1,34 @@
+[
+  {
+    "id": "live-ucl-london-2026",
+    "type": "live",
+    "location": "London",
+    "date": "2026-12-16T19:45:00Z",
+    "status": "Scheduled",
+    "headline": "London Matchday Live: Premier & European Football Broadcast",
+    "summary": "Official live stadium coverage, pre-match tactical breakdown, starting lineups, and real-time commentary from London.",
+    "image": "",
+    "stream_embed": "https://www.youtube-nocookie.com/embed/live_stream?channel=UCpcTrJGjdq82lJ976lX11fA",
+    "primary_source": "https://www.bbc.com/sport/football",
+    "related_sources": [
+      "https://www.uefa.com/",
+      "https://www.skysports.com/football"
+    ]
+  },
+  {
+    "id": "news-addis-energy-2026",
+    "type": "news",
+    "location": "Addis Ababa",
+    "date": "2026-12-16T08:30:00Z",
+    "status": "Unverified",
+    "headline": "East African Clean Grid Corridor Expands Regional Power Exchange",
+    "summary": "Energy officials meeting in Addis Ababa outlined new cross-border transmission links connecting hydroelectric and geothermal capacity across East Africa.",
+    "image": "",
+    "stream_embed": "",
+    "primary_source": "https://www.bbc.com/news/world/africa",
+    "related_sources": [
+      "https://www.aljazeera.com/africa/",
+      "https://www.reuters.com/world/africa/"
+    ]
+  }
+]
