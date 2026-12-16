@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What'sNew — Global News &amp; Live Sports</title>
+  <meta
+    name="description"
+    content="What'sNew delivers real-time global news and live sports coverage with instant search, location filters, and automated updates."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #f6f5f1;
+      --surface: #ffffff;
+      --surface-muted: #efede7;
+      --ink: #141413;
+      --ink-secondary: #57534e;
+      --border: rgba(20, 20, 19, 0.11);
+      --border-strong: rgba(20, 20, 19, 0.2);
+      --accent-live: #dc2626;
+      --accent-live-bg: rgba(220, 38, 38, 0.1);
+      --accent-live-border: rgba(220, 38, 38, 0.32);
+      --accent-primary: #1d4ed8;
+      --accent-primary-hover: #1e40af;
+      --status-bg: rgba(20, 20, 19, 0.06);
+      --status-ink: #44403c;
+      --shadow-card: 0 1px 2px rgba(20, 20, 19, 0.05);
+      --focus-ring: #2563eb;
+      --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b0d11;
+      --surface: #131720;
+      --surface-muted: #1b212d;
+      --ink: #f3f4f6;
+      --ink-secondary: #a1a1aa;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --accent-live: #ef4444;
+      --accent-live-bg: rgba(239, 68, 68, 0.15);
+      --accent-live-border: rgba(239, 68, 68, 0.42);
+      --accent-primary: #60a5fa;
+      --accent-primary-hover: #93c5fd;
+      --status-bg: rgba(255, 255, 255, 0.08);
+      --status-ink: #d4d4d8;
+      --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --focus-ring: #60a5fa;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Header (3-zone editorial bar) */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 64px;
+      padding: 10px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin: 0;
+      line-height: 1;
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-muted);
+      border-color: var(--border-strong);
+    }
+
+    .btn-ghost svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Controls Bar */
+    .controls-section {
+      padding: 20px 0 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .controls-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 0 14px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--ink);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-card);
+    }
+
+    .tab-count {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+      opacity: 0.75;
+    }
+
+    .filter-inputs {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      justify-content: flex-end;
+      min-width: 260px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      max-width: 340px;
+      min-width: 180px;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--ink-secondary);
+      pointer-events: none;
+    }
+
+    .input-control,
+    .select-control {
+      width: 100%;
+      min-height: 42px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.875rem;
+      transition: border-color 150ms ease;
+    }
+
+    .input-control {
+      padding: 0 12px 0 36px;
+    }
+
+    .select-control {
+      width: auto;
+      min-width: 170px;
+      max-width: 230px;
+      padding: 0 32px 0 12px;
+      cursor: pointer;
+    }
+
+    .input-control:focus,
+    .select-control:focus {
+      border-color: var(--focus-ring);
+      outline: none;
+    }
+
+    /* Notice Banner */
+    .notice-banner {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Main Content */
+    .main-content {
+      padding: 24px 0 56px;
+    }
+
+    .section-block + .section-block {
+      margin-top: 36px;
+    }
+
+    .section-heading-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin: 0;
+    }
+
+    .section-sub {
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Live Grid */
+    .live-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+    }
+
+    /* News Grid */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 1040px) {
+      .news-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .news-grid,
+      .live-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .header-meta {
+        display: none;
+      }
+
+      .filter-inputs {
+        width: 100%;
+        justify-content: stretch;
+      }
+
+      .search-wrap {
+        max-width: none;
+      }
+
+      .select-control {
+        max-width: 150px;
+        min-width: 130px;
+      }
+    }
+
+    /* Card */
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-live {
+      border-color: var(--accent-live-border);
+    }
+
+    .media-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--surface-muted);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .media-frame iframe,
+    .media-frame img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .media-frame img {
+      object-fit: cover;
+    }
+
+    .media-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 16px;
+      text-align: center;
+      color: var(--ink-secondary);
+      font-size: 0.78rem;
+      background: linear-gradient(135deg, var(--surface-muted), var(--surface));
+    }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 18px;
+      gap: 10px;
+    }
+
+    .card-meta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+    }
+
+    .badge-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--accent-live-bg);
+      border: 1px solid var(--accent-live-border);
+      color: var(--accent-live);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-live);
+      animation: livePulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes livePulse {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.4;
+        transform: scale(0.8);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .live-dot {
+        animation: none;
+      }
+    }
+
+    .badge-status {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--status-bg);
+      color: var(--status-ink);
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .meta-sep {
+      opacity: 0.45;
+    }
+
+    .meta-date {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      margin: 0;
+      text-wrap: balance;
+    }
+
+    .card-live .card-title {
+      font-size: 1.3rem;
+    }
+
+    .card-summary {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .card-links {
+      margin-top: 6px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .primary-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent-primary);
+      text-decoration: none;
+    }
+
+    .primary-link:hover {
+      color: var(--accent-primary-hover);
+      text-decoration: underline;
+    }
+
+    .related-sources {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--ink-secondary);
+    }
+
+    .related-link {
+      color: var(--ink-secondary);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .related-link:hover {
+      color: var(--ink);
+    }
+
+    .empty-state {
+      padding: 48px 20px;
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .empty-state h3 {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      color: var(--ink);
+      font-size: 1.15rem;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0 32px;
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="What'sNew home">
+        <span class="brand-name">What'sNew</span>
+      </a>
+
+      <div class="header-meta">
+        <span id="editionDate">Global Edition</span>
+        <span aria-hidden="true">·</span>
+        <span id="syncStatus">Syncing feed...</span>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="refreshBtn" class="btn-ghost" title="Check for feed updates">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+            <polyline points="21 3 21 9 15 9" />
+          </svg>
+          <span>Refresh</span>
+        </button>
+        <button type="button" id="themeToggle" class="btn-ghost" aria-label="Toggle dark or light theme">
+          <span id="themeIcon" aria-hidden="true"></span>
+          <span id="themeLabel">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="controls-section" aria-label="Filter and search news">
+      <div class="controls-grid">
+        <div class="tabs" role="tablist" aria-label="Feed categories">
+          <button
+            type="button"
+            class="tab-btn"
+            role="tab"
+            data-tab="all"
+            aria-selected="true"
+          >
+            <span>All</span>
+            <span class="tab-count" id="countAll">0</span>
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            role="tab"
+            data-tab="live"
+            aria-selected="false"
+          >
+            <span>🔴 LIVE</span>
+            <span class="tab-count" id="countLive">0</span>
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            role="tab"
+            data-tab="news"
+            aria-selected="false"
+          >
+            <span>🌍 Global News</span>
+            <span class="tab-count" id="countNews">0</span>
+          </button>
+        </div>
+
+        <div class="filter-inputs">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              type="search"
+              id="searchInput"
+              class="input-control"
+              placeholder="Search headlines, summaries, locations..."
+              aria-label="Search feed items"
+            />
+          </div>
+
+          <select id="locationFilter" class="select-control" aria-label="Filter by location">
+            <option value="all">All Locations</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="fallbackNotice" class="notice-banner" hidden>
+        <span>
+          Showing built-in sample preview data because <code>./feed.json</code> could not be loaded in this environment.
+        </span>
+      </div>
+    </section>
+
+    <div class="main-content" id="feedContainer" aria-live="polite"></div>
+
+    <footer class="site-footer">
+      <span>What'sNew — Zero-cost static global news &amp; live sports wire</span>
+      <span>Auto-checks every 20s · Public RSS + official stream embeds</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const POLL_INTERVAL_MS = 20000;
+      const THEME_STORAGE_KEY = "whatsnew_theme";
+
+      const SAMPLE_FEED = [
+        {
+          id: "sample-live-london",
+          type: "live",
+          location: "London",
+          date: new Date().toISOString(),
+          status: "Scheduled",
+          headline: "London Derby & European Matchday Live Coverage",
+          summary:
+            "Live stadium build-up, official team lineups, tactical commentary, and real-time match updates from London.",
+          image: "",
+          stream_embed:
+            "https://www.youtube-nocookie.com/embed/live_stream?channel=UCpcTrJGjdq82lJ976lX11fA",
+          primary_source: "https://www.bbc.com/sport/football",
+          related_sources: [
+            "https://www.uefa.com/",
+            "https://www.skysports.com/football"
+          ]
+        },
+        {
+          id: "sample-news-addis",
+          type: "news",
+          location: "Addis Ababa",
+          date: new Date(Date.now() - 3600 * 1000).toISOString(),
+          status: "Unverified",
+          headline: "East African Clean Grid & Renewable Corridor Expands Capacity",
+          summary:
+            "Regional energy ministers announced new high-voltage interconnectors linking hydroelectric and geothermal grids across East Africa.",
+          image: "",
+          stream_embed: "",
+          primary_source: "https://www.bbc.com/news/world/africa",
+          related_sources: [
+            "https://www.aljazeera.com/africa/",
+            "https://www.reuters.com/world/africa/"
+          ]
+        }
+      ];
+
+      const state = {
+        items: [],
+        signature: "",
+        activeTab: "all",
+        searchQuery: "",
+        selectedLocation: "all",
+        usingFallback: false,
+        isFetching: false
+      };
+
+      const elFeedContainer = document.getElementById("feedContainer");
+      const elSearchInput = document.getElementById("searchInput");
+      const elLocationFilter = document.getElementById("locationFilter");
+      const elFallbackNotice = document.getElementById("fallbackNotice");
+      const elSyncStatus = document.getElementById("syncStatus");
+      const elEditionDate = document.getElementById("editionDate");
+      const elRefreshBtn = document.getElementById("refreshBtn");
+      const elThemeToggle = document.getElementById("themeToggle");
+      const elThemeIcon = document.getElementById("themeIcon");
+      const elThemeLabel = document.getElementById("themeLabel");
+      const elCountAll = document.getElementById("countAll");
+      const elCountLive = document.getElementById("countLive");
+      const elCountNews = document.getElementById("countNews");
+      const tabButtons = Array.from(document.querySelectorAll("[data-tab]"));
+
+      function escapeHtml(value) {
+        return String(value == null ? "" : value)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function sanitizeUrl(rawUrl) {
+        if (!rawUrl || typeof rawUrl !== "string") return "";
+        const trimmed = rawUrl.trim();
+        if (!trimmed) return "";
+        try {
+          const parsed = new URL(trimmed, window.location.origin);
+          if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+            return parsed.href;
+          }
+          return "";
+        } catch {
+          return "";
+        }
+      }
+
+      function getDomainLabel(rawUrl) {
+        try {
+          const host = new URL(rawUrl).hostname.replace(/^www\./, "");
+          return host || "Source";
+        } catch {
+          return "Source";
+        }
+      }
+
+      function formatDate(rawDate) {
+        if (!rawDate) return "Recent";
+        const parsed = new Date(rawDate);
+        if (Number.isNaN(parsed.getTime())) {
+          return String(rawDate);
+        }
+        return parsed.toLocaleString(undefined, {
+          month: "short",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+      }
+
+      function normalizeItem(raw, index) {
+        const type = raw && raw.type === "live" ? "live" : "news";
+        return {
+          id: String((raw && raw.id) || "item-" + index),
+          type: type,
+          location: String((raw && raw.location) || "Global").trim() || "Global",
+          date: String((raw && raw.date) || ""),
+          status: String(
+            (raw && raw.status) || (type === "live" ? "Scheduled" : "Unverified")
+          ).trim(),
+          headline: String((raw && raw.headline) || "Untitled Update").trim(),
+          summary: String((raw && raw.summary) || "").trim(),
+          image: sanitizeUrl(raw && raw.image),
+          stream_embed: sanitizeUrl(raw && raw.stream_embed),
+          primary_source: sanitizeUrl(raw && raw.primary_source),
+          related_sources: Array.isArray(raw && raw.related_sources)
+            ? raw.related_sources.map(sanitizeUrl).filter(Boolean)
+            : []
+        };
+      }
+
+      /* Theme management */
+      function applyTheme(theme) {
+        const normalized = theme === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", normalized);
+        try {
+          localStorage.setItem(THEME_STORAGE_KEY, normalized);
+        } catch {
+          // Ignore storage blocks
+        }
+        if (normalized === "dark") {
+          elThemeLabel.textContent = "Light";
+          elThemeIcon.innerHTML =
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+        } else {
+          elThemeLabel.textContent = "Dark";
+          elThemeIcon.innerHTML =
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+        }
+      }
+
+      function initTheme() {
+        let saved = null;
+        try {
+          saved = localStorage.getItem(THEME_STORAGE_KEY);
+        } catch {
+          saved = null;
+        }
+        if (saved === "dark" || saved === "light") {
+          applyTheme(saved);
+          return;
+        }
+        const prefersDark =
+          window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches;
+        applyTheme(prefersDark ? "dark" : "light");
+      }
+
+      function updateLocationDropdown(items) {
+        const prev = state.selectedLocation;
+        const locations = Array.from(
+          new Set(items.map((item) => item.location).filter(Boolean))
+        ).sort((a, b) => a.localeCompare(b));
+
+        const optionsHtml = ['<option value="all">All Locations</option>']
+          .concat(
+            locations.map(
+              (loc) =>
+                '<option value="' +
+                escapeHtml(loc) +
+                '">' +
+                escapeHtml(loc) +
+                "</option>"
+            )
+          )
+          .join("");
+
+        elLocationFilter.innerHTML = optionsHtml;
+        if (prev !== "all" && locations.includes(prev)) {
+          elLocationFilter.value = prev;
+        } else {
+          state.selectedLocation = "all";
+          elLocationFilter.value = "all";
+        }
+      }
+
+      function renderCard(item) {
+        const isLive = item.type === "live";
+        let mediaHtml = "";
+
+        if (item.stream_embed) {
+          mediaHtml =
+            '<div class="media-frame">' +
+            '<iframe src="' +
+            escapeHtml(item.stream_embed) +
+            '" title="' +
+            escapeHtml(item.headline) +
+            '" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>' +
+            "</div>";
+        } else if (item.image) {
+          mediaHtml =
+            '<div class="media-frame">' +
+            '<img src="' +
+            escapeHtml(item.image) +
+            '" alt="' +
+            escapeHtml(item.headline) +
+            '" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'; this.nextElementSibling.hidden=false;" />' +
+            '<div class="media-fallback" hidden>' +
+            "<span>" +
+            escapeHtml(item.location) +
+            "</span>" +
+            "</div>" +
+            "</div>";
+        }
+
+        const primaryHtml = item.primary_source
+          ? '<a class="primary-link" href="' +
+            escapeHtml(item.primary_source) +
+            '" target="_blank" rel="noopener noreferrer">Read at ' +
+            escapeHtml(getDomainLabel(item.primary_source)) +
+            ' <span aria-hidden="true">↗</span></a>'
+          : "";
+
+        const relatedHtml =
+          item.related_sources.length > 0
+            ? '<div class="related-sources"><span>Related:</span>' +
+              item.related_sources
+                .map(
+                  (url) =>
+                    '<a class="related-link" href="' +
+                    escapeHtml(url) +
+                    '" target="_blank" rel="noopener noreferrer">' +
+                    escapeHtml(getDomainLabel(url)) +
+                    "</a>"
+                )
+                .join("") +
+              "</div>"
+            : "";
+
+        return (
+          '<article class="card ' +
+          (isLive ? "card-live" : "") +
+          '">' +
+          mediaHtml +
+          '<div class="card-body">' +
+          '<div class="card-meta-row">' +
+          (isLive
+            ? '<span class="badge-live"><span class="live-dot" aria-hidden="true"></span>LIVE</span>'
+            : "") +
+          '<span class="badge-status">' +
+          escapeHtml(item.status) +
+          "</span>" +
+          '<span class="meta-sep" aria-hidden="true">·</span>' +
+          "<span>" +
+          escapeHtml(item.location) +
+          "</span>" +
+          '<span class="meta-sep" aria-hidden="true">·</span>' +
+          '<time class="meta-date" datetime="' +
+          escapeHtml(item.date) +
+          '">' +
+          escapeHtml(formatDate(item.date)) +
+          "</time>" +
+          "</div>" +
+          '<h2 class="card-title">' +
+          escapeHtml(item.headline) +
+          "</h2>" +
+          (item.summary
+            ? '<p class="card-summary">' + escapeHtml(item.summary) + "</p>"
+            : "") +
+          (primaryHtml || relatedHtml
+            ? '<div class="card-links">' + primaryHtml + relatedHtml + "</div>"
+            : "") +
+          "</div>" +
+          "</article>"
+        );
+      }
+
+      function renderFeed() {
+        const query = state.searchQuery.trim().toLowerCase();
+        const locFilter = state.selectedLocation;
+
+        // Sort live items first, preserving relative order inside each group
+        const sortedItems = state.items.slice().sort((a, b) => {
+          if (a.type === b.type) return 0;
+          return a.type === "live" ? -1 : 1;
+        });
+
+        const liveTotal = sortedItems.filter((i) => i.type === "live").length;
+        const newsTotal = sortedItems.filter((i) => i.type === "news").length;
+        elCountAll.textContent = String(sortedItems.length);
+        elCountLive.textContent = String(liveTotal);
+        elCountNews.textContent = String(newsTotal);
+
+        const filtered = sortedItems.filter((item) => {
+          if (state.activeTab === "live" && item.type !== "live") return false;
+          if (state.activeTab === "news" && item.type !== "news") return false;
+          if (locFilter !== "all" && item.location !== locFilter) return false;
+          if (query) {
+            const haystack = (
+              item.headline +
+              " " +
+              item.summary +
+              " " +
+              item.location
+            ).toLowerCase();
+            if (!haystack.includes(query)) return false;
+          }
+          return true;
+        });
+
+        elFallbackNotice.hidden = !state.usingFallback;
+
+        if (filtered.length === 0) {
+          elFeedContainer.innerHTML =
+            '<div class="empty-state">' +
+            "<h3>No matching stories or live streams</h3>" +
+            "<p>Try clearing your search query or switching location and category filters.</p>" +
+            "</div>";
+          return;
+        }
+
+        const liveItems = filtered.filter((item) => item.type === "live");
+        const newsItems = filtered.filter((item) => item.type === "news");
+
+        let html = "";
+
+        if (liveItems.length > 0) {
+          html +=
+            '<section class="section-block" aria-label="Live sports and events">' +
+            '<div class="section-heading-row">' +
+            '<h2 class="section-heading">🔴 Live Coverage &amp; Sports</h2>' +
+            '<span class="section-sub">' +
+            liveItems.length +
+            (liveItems.length === 1 ? " stream" : " streams") +
+            "</span>" +
+            "</div>" +
+            '<div class="live-grid">' +
+            liveItems.map(renderCard).join("") +
+            "</div>" +
+            "</section>";
+        }
+
+        if (newsItems.length > 0) {
+          html +=
+            '<section class="section-block" aria-label="Global news dispatches">' +
+            '<div class="section-heading-row">' +
+            '<h2 class="section-heading">🌍 Global News Dispatches</h2>' +
+            '<span class="section-sub">' +
+            newsItems.length +
+            (newsItems.length === 1 ? " story" : " stories") +
+            "</span>" +
+            "</div>" +
+            '<div class="news-grid">' +
+            newsItems.map(renderCard).join("") +
+            "</div>" +
+            "</section>";
+        }
+
+        elFeedContainer.innerHTML = html;
+      }
+
+      async function fetchFeed(forceRender) {
+        if (state.isFetching) return;
+        state.isFetching = true;
+
+        try {
+          const response = await fetch("./feed.json?t=" + Date.now(), {
+            cache: "no-store"
+          });
+          if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+          }
+
+          const rawText = await response.text();
+          const parsed = JSON.parse(rawText);
+          if (!Array.isArray(parsed)) {
+            throw new Error("Feed JSON must be an array");
+          }
+
+          const signature = "live:" + rawText;
+          const changed = signature !== state.signature;
+
+          if (changed || forceRender) {
+            state.signature = signature;
+            state.usingFallback = false;
+            state.items = parsed.map(normalizeItem);
+            updateLocationDropdown(state.items);
+            renderFeed();
+          }
+
+          const nowStr = new Date().toLocaleTimeString(undefined, {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit"
+          });
+          elSyncStatus.textContent = "Updated " + nowStr;
+        } catch {
+          const fallbackSig = "fallback:" + JSON.stringify(SAMPLE_FEED);
+          if (state.signature !== fallbackSig || forceRender) {
+            state.signature = fallbackSig;
+            state.usingFallback = true;
+            state.items = SAMPLE_FEED.map(normalizeItem);
+            updateLocationDropdown(state.items);
+            renderFeed();
+          }
+          elSyncStatus.textContent = "Preview mode";
+        } finally {
+          state.isFetching = false;
+        }
+      }
+
+      /* Event wiring */
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const nextTab = btn.getAttribute("data-tab") || "all";
+          if (state.activeTab === nextTab) return;
+          state.activeTab = nextTab;
+          tabButtons.forEach((b) => {
+            b.setAttribute(
+              "aria-selected",
+              b === btn ? "true" : "false"
+            );
+          });
+          renderFeed();
+        });
+      });
+
+      elSearchInput.addEventListener("input", (event) => {
+        state.searchQuery = event.target.value || "";
+        renderFeed();
+      });
+
+      elLocationFilter.addEventListener("change", (event) => {
+        state.selectedLocation = event.target.value || "all";
+        renderFeed();
+      });
+
+      elRefreshBtn.addEventListener("click", () => {
+        elSyncStatus.textContent = "Checking...";
+        fetchFeed(false);
+      });
+
+      elThemeToggle.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme");
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") {
+          fetchFeed(false);
+        }
+      });
+
+      /* Initialize */
+      elEditionDate.textContent = new Date().toLocaleDateString(undefined, {
+        weekday: "short",
+        month: "short",
+        day: "numeric",
+        year: "numeric"
+      });
+      initTheme();
+      fetchFeed(true);
+      window.setInterval(() => fetchFeed(false), POLL_INTERVAL_MS);
+    })();
+  </script>
+</body>
+  </html>
