@@ -1,5 +1,57 @@
 [
   {
+    "id": "news-e04c9c923b6a",
+    "type": "news",
+    "location": "Sports",
+    "date": "2026-12-21T01:30:48Z",
+    "status": "Verified",
+    "headline": "State of play as European football enters winter break",
+    "summary": "As many of Europe's top leagues pause for a winter break, BBC Sport looks at the state of play across the continent.",
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/2d2f/live/d0d80390-fcaf-11f1-be28-a1b0fc90eb15.jpg",
+    "stream_embed": "",
+    "primary_source": "https://www.bbc.co.uk/sport/football/articles/c6800ekrn2j1o?at_medium=RSS&at_campaign=rss",
+    "related_sources": []
+  },
+  {
+    "id": "news-0931436bc12c",
+    "type": "news",
+    "location": "Sports",
+    "date": "2026-12-21T01:30:48Z",
+    "status": "Verified",
+    "headline": "Man Utd players need to acknowledge relegation battle - Rooney",
+    "summary": "Match of the Day pundits Alan Shearer and Wayne Rooney believe Manchester United's players need to accept they are at risk of being relegated from the Premier League before they can start to turn things around under Mauricio Pochettino at Old Trafford.",
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/1736/live/00df1b00-fcce-11f1-b462-6bbda1ac84cb.jpg",
+    "stream_embed": "",
+    "primary_source": "https://www.bbc.co.uk/sport/football/videos/cm4ggdll5g5do?at_medium=RSS&at_campaign=rss",
+    "related_sources": []
+  },
+  {
+    "id": "news-987710ae0ba9",
+    "type": "news",
+    "location": "Sports",
+    "date": "2026-12-21T01:30:48Z",
+    "status": "Verified",
+    "headline": "'What have we got VAR for?' - Shearer and Rooney criticise Maguire penalty decision",
+    "summary": "Match of the Day pundits Alan Shearer and Wayne Rooney disagree with VAR for upholding the referee's on-field decision to award a penalty for Gabriel's grab on Harry Maguire, as the Manchester United defender was looking to go to ground in anticipation of the contact from the Arsenal centre half.",
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/85b0/live/fbb73200-fcc5-11f1-83aa-1be806eb3ef7.jpg",
+    "stream_embed": "",
+    "primary_source": "https://www.bbc.co.uk/sport/football/videos/cvgll2n49dwyo?at_medium=RSS&at_campaign=rss",
+    "related_sources": []
+  },
+  {
+    "id": "news-24ac9e5205c5",
+    "type": "news",
+    "location": "Health",
+    "date": "2026-12-21T01:30:48Z",
+    "status": "Verified",
+    "headline": "Cocaine addiction recovery like 'wakening from the dead'",
+    "summary": "Callum Whoriskey, who started drinking and taking drugs from the age of 15, shares his journey by posting videos on TikTok.",
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/87ae/live/45ce8130-fa38-11f1-9bf3-3358e77b22d3.jpg",
+    "stream_embed": "",
+    "primary_source": "https://www.bbc.co.uk/news/articles/cm9300d9gdjqo?at_medium=RSS&at_campaign=rss",
+    "related_sources": []
+  },
+  {
     "id": "news-b8261e55afaf",
     "type": "news",
     "location": "Sports",
