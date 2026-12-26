@@ -1,5 +1,31 @@
 [
   {
+    "id": "news-a22e8c71e660",
+    "type": "news",
+    "location": "Africa",
+    "date": "2026-12-26T01:43:10Z",
+    "status": "Verified",
+    "headline": "Love Is Blind South Africa fuels debate over paying bride prices",
+    "summary": "While some say it is part of tradition, others argue that paying lobola can leave women feeling owned.",
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/2883/live/b458ef40-ffca-11f1-857b-116d6e26972c.png",
+    "stream_embed": "",
+    "primary_source": "https://www.bbc.co.uk/news/articles/c6grrygj2ndwo?at_medium=RSS&at_campaign=rss",
+    "related_sources": []
+  },
+  {
+    "id": "news-b74535823cb5",
+    "type": "news",
+    "location": "Technology",
+    "date": "2026-12-26T01:43:11Z",
+    "status": "Verified",
+    "headline": "German voice actors who fear being dubbed out of existence by AI",
+    "summary": "Hundreds of dubbing actors have for months objected to a contract that they fear could eventually see them replaced by AI.",
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/012f/live/300b4d20-feec-11f1-9d10-b1d652b84ce0.jpg",
+    "stream_embed": "",
+    "primary_source": "https://www.bbc.co.uk/news/articles/c3rrr5gdreveo?at_medium=RSS&at_campaign=rss",
+    "related_sources": []
+  },
+  {
     "id": "news-d37c058f49b9",
     "type": "news",
     "location": "Global",
@@ -12977,32 +13003,6 @@
     "image": "https://e1.365dm.com/26/12/1920x1080/skysports-imane-khelif-elsa-hemat_7434265.jpg?20261216073228",
     "stream_embed": "",
     "primary_source": "https://www.skysports.com/boxing/news/12040/13624311/imane-khelif-returns-to-boxing-to-win-first-bout-since-olympic-games-taking-a-professional-victory-in-paris",
-    "related_sources": []
-  },
-  {
-    "id": "news-6c7c8aefc4af39d7",
-    "type": "news",
-    "location": "London",
-    "date": "2026-12-16T07:24:57Z",
-    "status": "Unverified",
-    "headline": "Trump’s G20 photo lineup sparks debate as UK’s Burnham put at the back",
-    "summary": "US president takes centre stage in G20 photo, flanked by China's Xi and Turkiye's Erdogan.",
-    "image": "",
-    "stream_embed": "",
-    "primary_source": "https://www.aljazeera.com/news-analysis/2026/12/16/trumps-g20-photo-lineup-sparks-debate-as-uks-burnham-put-at-the-back?traffic_source=rss",
-    "related_sources": []
-  },
-  {
-    "id": "news-2270f5462297ebff",
-    "type": "news",
-    "location": "Paris",
-    "date": "2026-12-16T07:12:28Z",
-    "status": "Unverified",
-    "headline": "PSG eye Intercontinental Cup double as Mamelodi Sundowns dream of upset",
-    "summary": "Paris Saint-Germain are facing South Africa's Mamelodi Sundowns this Wednesday to defend their Intercontinental Cup title. No African club has ever won the competition.",
-    "image": "https://s.france24.com/media/display/e80a9d9a-f8f2-11f1-b1c7-216aed18483f/w:1024/p:16x9/psg-7.jpg",
-    "stream_embed": "",
-    "primary_source": "https://www.france24.com/en/tv-shows/sports/20261216-paris-sg-eye-intercontinental-cup-double-as-mamelodi-sundowns-dream-of-upset",
     "related_sources": []
   }
 ]
